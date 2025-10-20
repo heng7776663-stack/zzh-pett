@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Pet Lovers Malaysia 🐾</title>
+  <style>
+    :root{
+      --bg1: #e6f7ff;
+      --bg2: #dff3ff;
+      --accent: #4aa3f0;
+      --btn-bg: #cfeeff;
+      --btn-bg-hover: #b6e0ff;
+      --text: #1f2937;
+    }
+    html,body{height:100%;margin:0;font-family: "Poppins", "Segoe UI", "Helvetica Neue", Arial, sans-serif;background: linear-gradient(180deg,var(--bg1),var(--bg2));color:var(--text);overflow:hidden;}
+    .wrap{min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:32px;box-sizing:border-box;position:relative;z-index:2;text-align:center;}
+    h1{font-size:2.2rem;margin:0 0 8px;color:#0b66b2;}
+    p{margin:0 0 24px;opacity:0.9;}
+    .buttons{width:100%;max-width:360px;margin:0 auto;}
+    .btn{display:block;padding:14px;border-radius:14px;margin:12px 0;text-decoration:none;background:linear-gradient(90deg,rgba(255,255,255,0.6),var(--btn-bg));box-shadow:0 6px 18px rgba(15,50,90,0.08);color:var(--text);font-weight:600;font-size:1rem;transition:transform .28s ease,background .2s;}
+    .btn:hover{transform:translateY(-6px);background:var(--btn-bg-hover);}
+    footer{margin-top:34px;font-size:0.9rem;color:#486b86;}
+    /* floating animals container */
+    .scene{position:fixed;inset:0;pointer-events:none;overflow:hidden;z-index:1;}
+    .float{position:absolute;will-change:transform;opacity:0.95;}
+    /* keyframes for gentle float */
+    @keyframes floatyA {0%{transform:translateY(0) translateX(0) rotate(-3deg);}50%{transform:translateY(-18px) translateX(6px) rotate(2deg);}100%{transform:translateY(0) translateX(0) rotate(-3deg);}}
+    @keyframes floatyB {0%{transform:translateY(0) translateX(0) rotate(2deg);}50%{transform:translateY(-26px) translateX(-8px) rotate(-2deg);}100%{transform:translateY(0) translateX(0) rotate(2deg);}}
+    @keyframes floatyC {0%{transform:translateY(0) translateX(0) scale(1);}50%{transform:translateY(-14px) translateX(10px) scale(1.03);}100%{transform:translateY(0) translateX(0) scale(1);}}
+    /* animal sizes and positions */
+    .dog{width:160px;left:6%;top:18%;animation:floatyA 6.8s ease-in-out infinite;}
+    .cat{width:130px;right:8%;top:10%;animation:floatyB 7.6s ease-in-out infinite;}
+    .paw{width:90px;left:26%;bottom:14%;animation:floatyC 5.8s ease-in-out infinite;opacity:0.95;}
+    .paw.s2{width:110px;right:18%;top:40%;animation:floatyA 6.3s ease-in-out infinite;opacity:0.9;}
+    /* subtle pattern overlay */
+    .pattern{position:absolute;inset:0;background-image:
+      radial-gradient(circle at 10% 10%, rgba(255,255,255,0.6) 0 2px, transparent 2px),
+      radial-gradient(circle at 80% 20%, rgba(255,255,255,0.5) 0 2px, transparent 2px);
+      opacity:0.35;mix-blend-mode:overlay;pointer-events:none;}
+    /* responsive */
+    @media (max-width:420px){h1{font-size:1.6rem;} .dog{width:120px;left:4%;top:8%} .cat{width:100px;right:6%;top:6%} .paw{width:70px;} .wrap{padding:20px}}
+  </style>
+</head>
+<body>
+  <div class="scene" aria-hidden="true">
+    <!-- Dog SVG -->
+    <svg class="float dog" viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Dog">
+      <defs>
+        <linearGradient id="g1" x1="0" x2="1">
+          <stop offset="0" stop-color="#ffd9b3"/><stop offset="1" stop-color="#ffd1a3"/>
+        </linearGradient>
+      </defs>
+      <g transform="translate(10,10)">
+        <ellipse cx="96" cy="120" rx="72" ry="46" fill="#fff" opacity="0.9"/>
+        <path d="M20 110 Q32 70 80 64 Q130 60 158 88 Q170 104 152 120 Q130 138 80 146 Q40 140 20 110Z" fill="url(#g1)"/>
+        <circle cx="62" cy="80" r="8" fill="#1f2937"/>
+        <circle cx="120" cy="80" r="8" fill="#1f2937"/>
+        <path d="M70 92 Q96 108 124 92" stroke="#a34121" stroke-width="4" fill="none" stroke-linecap="round"/>
+        <ellipse cx="38" cy="64" rx="12" ry="18" fill="#ffd1a3" transform="rotate(-18 38 64)"/>
+        <ellipse cx="154" cy="70" rx="12" ry="18" fill="#ffd1a3" transform="rotate(18 154 70)"/>
+        <circle cx="52" cy="108" r="6" fill="#fff" opacity="0.6"/>
+      </g>
+    </svg>
+
+    <!-- Cat SVG -->
+    <svg class="float cat" viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Cat">
+      <g transform="translate(12,8)">
+        <ellipse cx="96" cy="120" rx="60" ry="40" fill="#fff" opacity="0.95"/>
+        <path d="M34 86 Q58 46 98 44 Q138 46 164 84 Q174 106 150 130 Q128 150 98 152 Q68 150 46 130 Q30 120 34 86Z" fill="#cfe8ff"/>
+        <circle cx="76" cy="84" r="7" fill="#1f2937"/>
+        <circle cx="118" cy="84" r="7" fill="#1f2937"/>
+        <path d="M86 102 Q98 114 110 102" stroke="#6b3b3b" stroke-width="3" fill="none" stroke-linecap="round"/>
+        <path d="M46 56 Q56 34 72 44" stroke="#cfe8ff" stroke-width="6" fill="none" stroke-linecap="round"/>
+        <path d="M150 56 Q140 34 124 44" stroke="#cfe8ff" stroke-width="6" fill="none" stroke-linecap="round"/>
+      </g>
+    </svg>
+
+    <!-- Paw SVG small -->
+    <svg class="float paw" viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Paw">
+      <g transform="translate(10,10)">
+        <ellipse cx="96" cy="120" rx="30" ry="18" fill="#7ec8ff"/>
+        <ellipse cx="66" cy="100" rx="10" ry="14" fill="#7ec8ff"/>
+        <ellipse cx="126" cy="100" rx="10" ry="14" fill="#7ec8ff"/>
+        <ellipse cx="92" cy="82" rx="12" ry="16" fill="#7ec8ff"/>
+      </g>
+    </svg>
+
+    <svg class="float paw s2" viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Paw2">
+      <g transform="translate(12,12)">
+        <ellipse cx="96" cy="120" rx="36" ry="20" fill="#9ed8ff"/>
+        <ellipse cx="66" cy="100" rx="12" ry="16" fill="#9ed8ff"/>
+        <ellipse cx="126" cy="100" rx="12" ry="16" fill="#9ed8ff"/>
+        <ellipse cx="92" cy="82" rx="14" ry="18" fill="#9ed8ff"/>
+      </g>
+    </svg>
+
+    <div class="pattern"></div>
+  </div>
+
+  <div class="wrap" role="main">
+    <h1>🐾 Pet Lovers Malaysia 🐾</h1>
+    <p>Explore — Adopt — Care — Shop. Tap a button below to open the site.</p>
+
+    <div class="buttons" role="navigation" aria-label="Pet links">
+      <a class="btn" href="https://www.petfinder.my" target="_blank" rel="noopener">🐶 Pet Adoption</a>
+      <a class="btn" href="https://animed.com.my" target="_blank" rel="noopener">🩺 Pet Doctor</a>
+      <a class="btn" href="https://petico.my" target="_blank" rel="noopener">🛒 Pet Supplies</a>
+      <a class="btn" href="https://my.iams.asia/cat/cat-articles/cat-care-guide" target="_blank" rel="noopener">📘 Pet Care Knowledge</a>
+    </div>
+
+    <footer>Made with ❤️ for all pet lovers in Malaysia</footer>
+  </div>
+
+  <script>
+    // small accessibility enhancement: reduce motion if user prefers reduced motion
+    const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if(prefersReduced){
+      document.querySelectorAll('.float').forEach(el => el.style.animation = 'none');
+    }
+  </script>
+</body>
+</html>
